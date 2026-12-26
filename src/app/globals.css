@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --bg: #ffffff;
+  --panel: #f6f8f7;
+  --line: #dfe5e3;
+  --ink: #17201e;
+  --soft: #586662;
+  --brand: #0f6b5c;
+  --brand-ink: #ffffff;
+  --tint: #e6f2ef;
+  --bad: #b3372b;
+  --bad-tint: #fbecea;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111615;
+  --panel: #181f1d;
+  --line: #2b3532;
+  --ink: #e8eeec;
+  --soft: #9daba7;
+  --brand: #62c7b2;
+  --brand-ink: #0b1f1b;
+  --tint: #19302b;
+  --bad: #f09488;
+  --bad-tint: #35201d;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-tint: var(--tint);
+  --color-bad: var(--bad);
+  --color-bad-tint: var(--bad-tint);
+  --font-sans: var(--font-geist-sans);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+}
+
+@keyframes confetti {
+  from {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+  to {
+    transform: translate(var(--dx), 70vh) rotate(var(--turn));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
