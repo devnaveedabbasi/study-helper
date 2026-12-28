@@ -6,14 +6,16 @@ I built it for myself, I use it, and it helps me. If you find the idea useful, t
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="screenshots/upload.png"><img src="screenshots/upload.png" alt="New book page with a PDF chosen"></a><br><b>1. Upload</b></td>
-    <td width="33%" align="center"><a href="screenshots/outline.png"><img src="screenshots/outline.png" alt="List of lessons that can be renamed, moved or removed"></a><br><b>2. Check the outline</b></td>
-    <td width="33%" align="center"><a href="screenshots/lesson.png"><img src="screenshots/lesson.png" alt="A lesson with the assistant next to it"></a><br><b>3. Read and ask</b></td>
+    <td width="25%" align="center"><a href="screenshots/upload.png"><img src="screenshots/upload.png" alt="New book page with a PDF chosen"></a><br><b>1. Upload</b></td>
+    <td width="25%" align="center"><a href="screenshots/outline.png"><img src="screenshots/outline.png" alt="List of lessons that can be renamed, moved or removed"></a><br><b>2. Check the outline</b></td>
+    <td width="25%" align="center"><a href="screenshots/lesson.png"><img src="screenshots/lesson.png" alt="A lesson with steps and a command"></a><br><b>3. Read the lesson</b></td>
+    <td width="25%" align="center"><a href="screenshots/assistant.png"><img src="screenshots/assistant.png" alt="A question about a selected line, and the answer"></a><br><b>4. Ask the assistant</b></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="screenshots/quiz.png"><img src="screenshots/quiz.png" alt="A quiz question with three answers"></a><br><b>4. Take the quiz</b></td>
-    <td width="33%" align="center"><a href="screenshots/explain.png"><img src="screenshots/explain.png" alt="A score of 33 percent with the missing ideas"></a><br><b>5. Explain it yourself</b></td>
-    <td width="33%" align="center"><a href="screenshots/exam-plan.png"><img src="screenshots/exam-plan.png" alt="A plan with one lesson for each day"></a><br><b>6. Plan for your exam</b></td>
+    <td width="25%" align="center"><a href="screenshots/quiz.png"><img src="screenshots/quiz.png" alt="A quiz question with three answers"></a><br><b>5. Take the quiz</b></td>
+    <td width="25%" align="center"><a href="screenshots/explain.png"><img src="screenshots/explain.png" alt="A score of 33 percent with the missing ideas"></a><br><b>6. Explain it yourself</b></td>
+    <td width="25%" align="center"><a href="screenshots/exam-plan.png"><img src="screenshots/exam-plan.png" alt="A plan with one lesson for each day"></a><br><b>7. Plan for your exam</b></td>
+    <td width="25%" align="center"><a href="screenshots/progress.png"><img src="screenshots/progress.png" alt="Finished lessons, average score and streak"></a><br><b>8. See your progress</b></td>
   </tr>
 </table>
 
