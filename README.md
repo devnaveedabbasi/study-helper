@@ -6,14 +6,14 @@ I built it for myself, I use it, and it helps me. If you find the idea useful, t
 
 <table>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/upload.png"><img src="docs/images/upload.png" alt="New book page with a PDF chosen"></a><br><b>1. Upload</b></td>
-    <td width="33%" align="center"><a href="docs/images/outline.png"><img src="docs/images/outline.png" alt="List of lessons that can be renamed, moved or removed"></a><br><b>2. Check the outline</b></td>
-    <td width="33%" align="center"><a href="docs/images/lesson.png"><img src="docs/images/lesson.png" alt="A lesson with the assistant next to it"></a><br><b>3. Read and ask</b></td>
+    <td width="33%" align="center"><a href="screenshots/upload.png"><img src="screenshots/upload.png" alt="New book page with a PDF chosen"></a><br><b>1. Upload</b></td>
+    <td width="33%" align="center"><a href="screenshots/outline.png"><img src="screenshots/outline.png" alt="List of lessons that can be renamed, moved or removed"></a><br><b>2. Check the outline</b></td>
+    <td width="33%" align="center"><a href="screenshots/lesson.png"><img src="screenshots/lesson.png" alt="A lesson with the assistant next to it"></a><br><b>3. Read and ask</b></td>
   </tr>
   <tr>
-    <td width="33%" align="center"><a href="docs/images/quiz.png"><img src="docs/images/quiz.png" alt="A quiz question with three answers"></a><br><b>4. Take the quiz</b></td>
-    <td width="33%" align="center"><a href="docs/images/explain.png"><img src="docs/images/explain.png" alt="A score of 33 percent with the missing ideas"></a><br><b>5. Explain it yourself</b></td>
-    <td width="33%" align="center"><a href="docs/images/exam-plan.png"><img src="docs/images/exam-plan.png" alt="A plan with one lesson for each day"></a><br><b>6. Plan for your exam</b></td>
+    <td width="33%" align="center"><a href="screenshots/quiz.png"><img src="screenshots/quiz.png" alt="A quiz question with three answers"></a><br><b>4. Take the quiz</b></td>
+    <td width="33%" align="center"><a href="screenshots/explain.png"><img src="screenshots/explain.png" alt="A score of 33 percent with the missing ideas"></a><br><b>5. Explain it yourself</b></td>
+    <td width="33%" align="center"><a href="screenshots/exam-plan.png"><img src="screenshots/exam-plan.png" alt="A plan with one lesson for each day"></a><br><b>6. Plan for your exam</b></td>
   </tr>
 </table>
 
@@ -186,7 +186,7 @@ src/
   lib/          browser helpers. api-client.ts sends every request
   shared/       input checks, types and rules for both sides
   server/       services, database, AI and storage. Never sent to the browser
-docs/           plans and reports
+screenshots/    pictures for this page
 ```
 
 A request goes: screen → `api-client.ts` → API route → service → database, Cloudinary or Gemini.
@@ -199,17 +199,7 @@ npx tsc --noEmit
 npm run build
 ```
 
-The automatic tests are not part of this repository, so `npm test` does not work in a fresh copy. The [QC report](docs/QC_REPORT.md) has their results.
-
-## More to read
-
-These are written in Roman Urdu.
-
-- [Requirements](docs/REQUIREMENTS.md): what the app must do
-- [Design](docs/DESIGN.md): how it is built, and the daily limits
-- [Phases](docs/PHASES.md): the order of the work
-- [QC report](docs/QC_REPORT.md): test results and known problems
-- [Database diagram](docs/db-diagram.html): open it in a browser
+The automatic tests are not part of this repository, so `npm test` does not work in a fresh copy.
 
 ## Not ready yet
 

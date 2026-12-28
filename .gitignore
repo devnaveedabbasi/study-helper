@@ -47,3 +47,6 @@ next-env.d.ts
 /tests
 # The empty example has no keys, so others can copy it
 !.env.example
+
+# my own papers
+/docs/

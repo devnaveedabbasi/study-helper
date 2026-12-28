@@ -1,7 +1,7 @@
 import "server-only";
 import mongoose, { Schema, type InferSchemaType, type Model, type Types } from "mongoose";
 
-/** Fields and indexes. Relations are drawn in docs/db-diagram.html. */
+/** Fields and indexes. */
 
 const { ObjectId, Mixed } = Schema.Types;
 const ref = (name: string) => ({ type: ObjectId, ref: name, required: true as const });
