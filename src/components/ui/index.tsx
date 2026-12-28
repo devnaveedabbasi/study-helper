@@ -1,5 +1,6 @@
 import clsx from "clsx";
 import { LoaderCircle } from "lucide-react";
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
 type Variant = "primary" | "outline" | "ghost";
@@ -46,13 +47,16 @@ export function IconButton({ label, className, ...props }: ComponentProps<"butto
 export const inputClass =
   "w-full rounded-md border bg-bg px-3 py-2 text-base placeholder:text-soft focus-visible:outline-offset-0";
 
-export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+/** The label wraps the input. When there is also a button inside, give htmlFor, so the label names only the input. */
+export function Field({ label, hint, htmlFor, children }: { label: string; hint?: string; htmlFor?: string; children: ReactNode }) {
+  const Wrapper = htmlFor ? "div" : "label";
+  const Label = htmlFor ? "label" : "span";
   return (
-    <label className="block space-y-1.5">
-      <span className="block text-sm font-medium">{label}</span>
+    <Wrapper className="block space-y-1.5">
+      <Label htmlFor={htmlFor} className="block text-sm font-medium">{label}</Label>
       {children}
       {hint && <span className="block text-sm text-soft">{hint}</span>}
-    </label>
+    </Wrapper>
   );
 }
 
@@ -88,6 +92,27 @@ export function Loading({ text = "Loading…" }: { text?: string }) {
   );
 }
 
-export function DemoNote() {
-  return <p className="rounded-md bg-panel px-3 py-2 text-sm text-soft">Demo content: new courses use our sample AWS lessons.</p>;
+/** Shows what went wrong. Empty text shows nothing. */
+export function ErrorText({ children }: { children: string }) {
+  return children ? <p role="alert" className="text-sm text-bad">{children}</p> : null;
+}
+
+/** A small filled state with one next step. */
+export function Empty({ title, intro, href, label }: { title: string; intro: string; href: string; label: string }) {
+  return (
+    <Page title={title} intro={intro}>
+      <Link href={href} className={buttonClass()}>{label}</Link>
+    </Page>
+  );
+}
+
+export function Stat({ title, value, text, strong, children }: { title: string; value: number; text: string; strong?: boolean; children: ReactNode }) {
+  return (
+    <section className="flex flex-col items-start rounded-lg border p-6">
+      <h2 className="text-lg font-medium">{title}</h2>
+      <p className={clsx("mt-3 text-4xl font-semibold tabular-nums", strong && "text-brand")}>{value}</p>
+      <p className="mb-6 mt-2 text-sm text-soft">{text}</p>
+      <div className="mt-auto">{children}</div>
+    </section>
+  );
 }

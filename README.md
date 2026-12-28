@@ -1,32 +1,32 @@
 # Study Helper
 
-Turns a book or topic into short lessons, one at a time. This version is a frontend demo with sample data.
+Turns a PDF, a topic or a YouTube video into short lessons, one at a time.
 
 ## Run
 
-```bash
-npm install
-npm run dev
-```
+1. Copy `.env.example` to `.env` and fill it in.
+2. `npm install`
+3. `npm run dev`, then open the address it prints.
 
-Open http://localhost:3000. Any email and password work.
+Your computer's IP address must be allowed in MongoDB Atlas.
 
 ## Folders
 
-- `src/app`: screens
-- `src/components`: shared parts
-- `src/lib`: small helpers
-- `mock/api.ts`: every data function the screens use. Replace these with real requests later.
-- `mock/content.ts`: the sample AWS lessons
-- `public/images`: free-license photos. Keep the credits in `mock/photo-credits.json`; the page is `/credits`.
-- `tests`: browser tests
-
-Demo data is saved in your browser. Use **Account menu → Reset demo** to clear it.
+- `src/app`: pages and API routes
+- `src/components`: screen parts, by feature
+- `src/stores`: Zustand stores
+- `src/lib/api-client.ts`: every request the screens make
+- `src/shared`: input checks, types and rules used on both sides
+- `src/server`: services, database, AI and storage. Never sent to the browser.
+- `docs`: requirements, design, phases, QC report and database diagram
 
 ## Check
 
 ```bash
 npm run lint
 npx tsc --noEmit
-npm test        # builds the app, then runs browser tests (needs Google Chrome)
+npm test           # unit, database and browser tests. Needs Google Chrome and .env
+npm run test:live  # real Gemini, costs a few cents
 ```
+
+`npm test` uses a separate database, `study_helper_test`, and a fake AI. It does use the real Cloudinary account and deletes its files.

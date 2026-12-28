@@ -4,10 +4,10 @@ import clsx from "clsx";
 import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Bar, Loading, Page, buttonClass } from "@/components/ui";
+import { Bar, Empty, Loading, Page, buttonClass } from "@/components/ui";
+import { getProgress } from "@/lib/api-client";
 import { lessonPath } from "@/lib/lesson";
 import { useApi } from "@/lib/use-api";
-import { getProgress } from "@/mock/api";
 
 function Block({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -22,14 +22,7 @@ export default function ProgressPage() {
   const data = useApi("progress", getProgress);
   if (!data) return <Loading />;
 
-  if (data.lessonsDone === 0) {
-    return (
-      <Page title="Progress">
-        <p className="mb-6 text-soft">Finish your first lesson to see your progress here.</p>
-        <Link href="/books" className={buttonClass()}>Go to my books</Link>
-      </Page>
-    );
-  }
+  if (data.lessonsDone === 0) return <Empty title="Progress" intro="Finish your first lesson to see your progress here." href="/books" label="Go to my books" />;
 
   const stats = [
     ["Lessons done", `${data.lessonsDone} of ${data.lessonsTotal}`],

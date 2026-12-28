@@ -2,7 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { lessonPath } from "@/lib/lesson";
-import type { LessonView } from "@/mock/types";
+import type { LessonView } from "@/shared/types";
 
 /** Shared frame for Explain, Quiz and Result. */
 export function Practice({ view, title, children }: { view: LessonView; title: string; children: ReactNode }) {

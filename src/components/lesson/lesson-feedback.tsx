@@ -2,30 +2,37 @@
 
 import { Flag, ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
-import { refresh } from "@/lib/use-api";
-import { sendFeedback } from "@/mock/api";
-import type { Lesson } from "@/mock/types";
-import { Button, Field, inputClass } from "./ui";
+import { updateLesson } from "@/lib/api-client";
+import { useAction } from "@/lib/use-action";
+import type { LessonPatch } from "@/shared/inputs";
+import type { LessonView } from "@/shared/types";
+import { refresh } from "@/stores/data";
+import { Button, ErrorText, Field, inputClass } from "../ui";
 
-export function LessonFeedback({ bookId, number, lesson }: { bookId: string; number: number; lesson: Lesson }) {
+const VOTES = [{ helpful: true, label: "Yes", Icon: ThumbsUp }, { helpful: false, label: "No", Icon: ThumbsDown }];
+
+export function LessonFeedback({ view: { book, number, lesson } }: { view: LessonView }) {
   const [reporting, setReporting] = useState(false);
   const [text, setText] = useState("");
-
-  async function send(feedback: Pick<Lesson, "helpful" | "report">) {
-    await sendFeedback(bookId, number, feedback);
+  const { run, busy, error } = useAction(async (patch: LessonPatch) => {
+    await updateLesson(book.id, number, patch);
+    if (patch.report) {
+      setReporting(false);
+      setText("");
+    }
     refresh();
-  }
+  });
 
   return (
     <section aria-label="Feedback" className="mt-12">
       <div className="flex flex-wrap items-center gap-2">
         <p className="mr-2 text-sm">Was this lesson helpful?</p>
-        <Button variant="outline" aria-pressed={lesson.helpful === true} className="aria-pressed:border-brand aria-pressed:bg-tint" onClick={() => send({ helpful: true })}>
-          <ThumbsUp className="size-4" aria-hidden />Yes
-        </Button>
-        <Button variant="outline" aria-pressed={lesson.helpful === false} className="aria-pressed:border-brand aria-pressed:bg-tint" onClick={() => send({ helpful: false })}>
-          <ThumbsDown className="size-4" aria-hidden />No
-        </Button>
+        {VOTES.map(({ helpful, label, Icon }) => (
+          <Button key={label} variant="outline" aria-pressed={lesson.helpful === helpful} disabled={busy} onClick={() => run({ helpful })}
+            className="aria-pressed:border-brand aria-pressed:bg-tint">
+            <Icon className="size-4" aria-hidden />{label}
+          </Button>
+        ))}
         <Button variant="ghost" aria-expanded={reporting} onClick={() => setReporting(!reporting)}>
           <Flag className="size-4" aria-hidden />Report a mistake
         </Button>
@@ -33,20 +40,19 @@ export function LessonFeedback({ bookId, number, lesson }: { bookId: string; num
       {reporting && (
         <form
           className="mt-4 space-y-3"
-          onSubmit={async (e) => {
+          onSubmit={(e) => {
             e.preventDefault();
-            await send({ report: text.trim() });
-            setReporting(false);
-            setText("");
+            run({ report: text.trim() });
           }}
         >
           <Field label="What is wrong?">
             <textarea value={text} onChange={(e) => setText(e.target.value)} rows={3} maxLength={500} className={inputClass} />
           </Field>
-          <Button type="submit" variant="outline" disabled={!text.trim()}>Send report</Button>
+          <Button type="submit" variant="outline" busy={busy} disabled={!text.trim()}>Send report</Button>
         </form>
       )}
-      <p role="status" className="mt-2 text-sm text-soft">{!reporting && lesson.report && "Report saved. In this demo it stays in your browser."}</p>
+      <ErrorText>{error}</ErrorText>
+      <p role="status" className="mt-2 text-sm text-soft">{!reporting && lesson.reported && "Report saved. Thank you."}</p>
     </section>
   );
 }

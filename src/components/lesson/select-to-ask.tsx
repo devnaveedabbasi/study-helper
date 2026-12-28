@@ -19,7 +19,7 @@ export function SelectToAsk({ onAsk, children }: { onAsk: (text: string) => void
       const base = area.current.getBoundingClientRect();
       // Below the text, so it does not cover the phone's own copy menu.
       setPicked({
-        text: text.slice(0, 300),
+        text: text.slice(0, 600),
         top: box.bottom - base.top + 8,
         left: Math.min(Math.max(box.left + box.width / 2 - base.left, 44), base.width - 44),
       });

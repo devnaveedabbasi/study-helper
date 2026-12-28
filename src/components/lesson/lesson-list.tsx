@@ -3,13 +3,13 @@
 import clsx from "clsx";
 import { Check, Circle, Lock, X } from "lucide-react";
 import Link from "next/link";
-import { lessonPath } from "@/lib/lesson";
-import type { Book } from "@/mock/types";
-import { Bar, IconButton } from "./ui";
+import { finishedCount, lessonPath } from "@/lib/lesson";
+import type { Book } from "@/shared/types";
+import { Bar, IconButton } from "../ui";
 
 /** Fixed column on desktop, slide-in panel on smaller screens. */
 export function LessonList({ book, number, open, onClose }: { book: Book; number: number; open: boolean; onClose: () => void }) {
-  const done = book.lessons.filter((l) => l.status === "finished").length;
+  const done = finishedCount(book);
   return (
     <>
       {open && <div onClick={onClose} className="fixed inset-0 z-40 bg-black/40 lg:hidden" />}

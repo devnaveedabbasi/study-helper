@@ -1,4 +1,5 @@
-import type { Language, Text } from "@/mock/types";
+import type { Language } from "@/shared/inputs";
+import type { Text } from "@/shared/lesson-schema";
 
 /** "both" shows Roman Urdu. The lesson page adds a short English summary. */
 export const pick = (text: Text, language: Language) => (language === "en" ? text.en : text.ur);

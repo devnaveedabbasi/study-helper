@@ -2,7 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { THEME_KEY } from "@/lib/theme";
-import { IconButton } from "./ui";
+import { IconButton } from "../ui";
 
 export function ThemeToggle() {
   function toggle() {

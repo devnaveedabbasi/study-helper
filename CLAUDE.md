@@ -11,6 +11,8 @@ Turns a book or topic into short lessons, one at a time. The plan is in `docs/pl
 - Test before saying done: `npm run lint`, `npx tsc --noEmit`, `npm test`.
 
 ## Current state
-- Frontend only. No backend, database, real login or AI calls.
-- Screens get and change data only through `mock/api.ts`. Keep its function names and return types when adding the backend.
+- Full app: MongoDB, JWT login, Cloudinary PDFs, Gemini. Design is in `docs/DESIGN.md`, test results in `docs/QC_REPORT.md`.
+- Screens talk to the server only through `src/lib/api-client.ts`. Routes stay thin; rules live in `src/server/services`.
+- Every query includes `userId`. Every route uses `route()` or `publicRoute()`.
 - One lesson at a time: submitting the quiz finishes a lesson, and Next unlocks the following one.
+- Gemini refuses big JSON schemas. After changing `lesson-schema.ts`, run `npm run test:live` (costs a few cents).

@@ -2,38 +2,62 @@
 
 Har phase ke baad yahan asli nateeje likhe jayenge. Jo test nahi hua woh "Not tested" rahega.
 
-## Khulasa
-| Phase | Haalat | Tareekh |
-|---|---|---|
-| Demo frontend | Pass | 26 Dec 2026 |
-| 1. Bunyad | Not started | - |
-| 2. Login | Not started | - |
-| 3. Books aur outline | Not started | - |
-| 4. Lessons aur quiz | Not started | - |
-| 5. AI assistant | Not started | - |
-| 6. Yaad rakhna | Not started | - |
-| 7. Final QC | Not started | - |
+## Khulasa, 28 Dec 2026
+| Phase | Haalat |
+|---|---|
+| 1. Bunyad | Pass |
+| 2. Login | Pass |
+| 3. Books aur outline | Pass |
+| 4. Lessons aur quiz | Pass, AI ki raftar ke masle ke saath (neeche #1) |
+| 5. AI assistant | Pass |
+| 6. Yaad rakhna | Pass |
+| 7. Final QC | Kuch cheezein baqi, neeche |
 
-## Demo frontend, 26 Dec 2026
+## Nateeje
 | Check | Nateeja |
 |---|---|
-| Lint, type check, build | Pass |
-| Browser tests | 10 mein se 10 pass: 5 flows, desktop aur mobile |
-| Browser console errors | Tests mein koi nahi |
-| Mobile par side scroll | Test ki hui screens par nahi |
-| Dark mode | Progress aur lesson page dekhe |
-| Speed (Q1) | Not tested |
-| Accessibility audit | Not tested |
-| MongoDB, Cloudinary, Gemini | Not tested. `.env` mein values maujood hain |
+| Lint, type check, build | Pass, 0 errors |
+| Unit aur database tests | 50 mein se 50 pass. Database tests asli MongoDB par, alag test database mein |
+| Browser tests | 17 mein se 17 pass: 8 flows desktop aur mobile par, bari PDF sirf desktop par. AI nakli, MongoDB aur Cloudinary asli |
+| Asli Gemini, pehle | 4 mein se 4 pass: PDF, topic, YouTube, aur topic mein chupa hua hukm |
+| Asli Gemini, naye lesson format ke baad | Topic aur chupa hua hukm pass. PDF aur YouTube Gemini ki free limit (429) aur busy (503) se fail. Alag check: 5.8 ghante ki video ke teesre ghante ka outline aur us ke do lesson tez model se bane |
+| Bari PDF | 48 MB, 400 page: upload, outline aur delete pass (AI nakli) |
+| Malkiyat | User B, user A ki book na dekh saka, na badal saka, na delete kar saka |
+| Rate limit | 12 requests ek saath bheji, sirf 5 guzri |
+| Ek lesson par 3 request ek saath | Ek hi AI call hui |
+| Login | Logout ke baad purani cookie nahi chalti. Doosri website se request 403 |
+| Keys | Browser ki files mein koi secret value nahi mili |
+| Packages | `npm audit`: 0 maloom masle |
+| Accessibility | axe ka WCAG 2.1 AA check, 11 screens, light aur dark: 0 masle |
+| Speed, home aur login | LCP 0.3 aur 0.2 second, isi computer par |
+| Speed, API | p95 164 se 240 ms, hadaf 300 ms |
 
-**Maloom masle**
-| # | Masla | Darja | Kab theek |
-|---|---|---|---|
-| 1 | Data sirf browser mein, login asli nahi | Demo ki had | Phase 2 se 6 |
-| 2 | Har nayi book mein sample lessons | Demo ki had | Phase 3, 4 |
-| 3 | Home aur login ki photos hatani hain | Medium | Phase 1 |
-| 4 | "What do you do?" ka jawab lesson par asar nahi karta | Medium | Phase 4 |
-| 5 | Billing chart ke 72% aur 90% AWS ki site se check nahi hue | Medium | Is content ko public karne se pehle |
+**AI ka waqt aur kharcha (asli)**
+| Kaam | Waqt | Tokens (andar / bahar) |
+|---|---|---|
+| Outline, PDF ya topic | 2 se 11 second | 1,554 / 283 (4 page ki PDF) |
+| Outline, 30 minute ki video | 8 se 10 second | 42,917 / 321 |
+| Lesson | 9 se 90 second, kabhi zyada | 350 se 14,800 / 2,000 se 3,800 |
+| Assistant | 1.5 se 5 second | 300 se 900 / 70 se 155 |
+
+Hisaab: tez model se ek lesson taqreeban $0.006, behtar model se $0.02 se $0.05.
+
+## Baqi masle
+| # | Masla | Darja |
+|---|---|---|
+| 0 | Gemini key Free Tier par hai: behtar model 20 request har din, tez model 15 request aur 250,000 tokens har minute. Is limit par taqreeban 1.5 ghante se lambi video ka course nahi banta | High, billing on karne se hal |
+| 1 | Behtar model `gemini-helium` test mein aksar busy ya 75 second se slow tha. Tab tez model lesson likhta hai | Medium |
+| 2 | Tez model ke lesson patle hain aur kabhi lafz ya bayan ghalat hota hai, jaise 784 ko "Satais sau chaurasi" likha. Ab numbers digits mein mangwate hain. Lesson ko aankh band kar ke sach na maano | Medium |
+| 3 | Password reset nahi hai | Medium, doosron ko dene se pehle High |
+| 4 | Home page wali misaal ka content AWS ki site se check nahi hua | Low |
+
+## Not tested
+- Bari asli kitab ke lessons, aur poori lambi video ek saath asli AI ke saath
+- Naye lesson format ke saath behtar model (din ki limit khatam thi)
+- CLS aur INP, aur asli internet par speed
+- Asli phone, iPhone Safari, Firefox
+- Screen reader se haath ka test
+- Kisi host par deploy
 
 ## Har phase ka checklist
 | Check | Pass kab |

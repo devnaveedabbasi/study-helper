@@ -1,38 +1,34 @@
 "use client";
 
-import { useEffect, useEffectEvent, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
+import { dataCache, useDataVersion } from "@/stores/data";
 
-let version = 0;
-const listeners = new Set<() => void>();
+type Result<T> = { key: string; data?: T; error?: unknown };
 
-function subscribe(listener: () => void) {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
-}
-
-/** Call after a change so every screen loads fresh data. */
-export function refresh() {
-  version += 1;
-  listeners.forEach((listener) => listener());
-}
-
-/** Loads data and reloads it after refresh(). Returns undefined while loading. */
+/** Loads data and loads it again after refresh(). Undefined while loading. Errors go to the error page. */
 export function useApi<T>(key: string, load: () => Promise<T>): T | undefined {
-  const [state, setState] = useState<{ key: string; data: T }>();
-  const current = useSyncExternalStore(subscribe, () => version, () => 0);
+  const [result, setResult] = useState<Result<T>>();
+  const version = useDataVersion((s) => s.version);
   const run = useEffectEvent(load);
 
   useEffect(() => {
     let active = true;
-    run().then((data) => {
-      if (active) setState({ key, data });
-    });
+    const cache = dataCache();
+    run().then(
+      (data) => {
+        cache.set(key, data);
+        if (active) setResult({ key, data });
+      },
+      (error: unknown) => {
+        if (active) setResult({ key, error });
+      },
+    );
     return () => {
       active = false;
     };
-  }, [key, current]);
+  }, [key, version]);
 
-  return state?.key === key ? state.data : undefined;
+  if (result?.key !== key) return dataCache().get(key) as T | undefined;
+  if (result.error) throw result.error;
+  return result.data;
 }

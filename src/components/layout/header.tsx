@@ -3,13 +3,13 @@
 import clsx from "clsx";
 import { CircleUser } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { logout, resetDemo } from "@/mock/api";
-import type { User } from "@/mock/types";
+import { goToLogin, logout } from "@/lib/api-client";
+import { useSession } from "@/stores/session";
+import { IconButton } from "../ui";
 import { Logo } from "./logo";
 import { ThemeToggle } from "./theme-toggle";
-import { IconButton } from "./ui";
 
 const LINKS = [
   { href: "/books", label: "My books" },
@@ -20,9 +20,9 @@ const LINKS = [
 
 const itemClass = "block w-full rounded px-3 py-2.5 text-left text-sm hover:bg-panel";
 
-export function Header({ user }: { user: User }) {
+export function Header() {
   const path = usePathname();
-  const router = useRouter();
+  const email = useSession((s) => s.email);
   const [open, setOpen] = useState(false);
   const menu = useRef<HTMLDivElement>(null);
 
@@ -41,13 +41,9 @@ export function Header({ user }: { user: User }) {
     };
   }, [open]);
 
-  async function leave(action: () => Promise<void>) {
-    await action();
-    router.replace("/login");
-  }
-
-  function reset() {
-    if (window.confirm("Reset the demo? This clears all books and progress in this browser.")) leave(resetDemo);
+  async function leave() {
+    await logout().catch(() => undefined);
+    goToLogin();
   }
 
   return (
@@ -73,7 +69,7 @@ export function Header({ user }: { user: User }) {
           </IconButton>
           {open && (
             <div className="absolute right-0 top-11 w-60 rounded-lg border bg-bg p-1.5 shadow-lg">
-              <p className="truncate px-3 py-2 text-sm text-soft">{user.email}</p>
+              <p className="truncate px-3 py-2 text-sm text-soft">{email}</p>
               {LINKS.map((l) => (
                 <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className={clsx(itemClass, "sm:hidden")}>
                   {l.label}
@@ -81,8 +77,7 @@ export function Header({ user }: { user: User }) {
               ))}
               <Link href="/profile" onClick={() => setOpen(false)} className={itemClass}>Profile</Link>
               <Link href="/credits" onClick={() => setOpen(false)} className={itemClass}>Photo credits</Link>
-              <button type="button" onClick={reset} className={itemClass}>Reset demo</button>
-              <button type="button" onClick={() => leave(logout)} className={itemClass}>Log out</button>
+              <button type="button" onClick={leave} className={itemClass}>Log out</button>
             </div>
           )}
         </div>

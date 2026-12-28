@@ -14,8 +14,8 @@ Design [DESIGN.md](DESIGN.md) mein hai, kaam ki tarteeb [PHASES.md](PHASES.md) m
 
 ### Book banana
 - **R5** Teen tareeqe: PDF, topic, ya YouTube link.
-- **R6** PDF: 10 MB tak, aur us mein text ho. Scan ki hui PDF par saaf error aaye.
-- **R7** YouTube: ek public video, 1 ghante tak.
+- **R6** PDF: 50 MB aur 1000 page tak, aur us mein text ho. Scan ki hui PDF par saaf error aaye.
+- **R7** YouTube: ek public video, 8 ghante tak.
 - **R8** User apni hidayat (custom prompt) likh sakta hai.
 - **R9** Pehle sirf outline banti hai. User naam badal sakta hai, tarteeb badal sakta hai, lesson add ya delete kar sakta hai, phir approve karta hai.
 - **R10** Book delete karne par us ki file aur sara data bhi delete ho.
@@ -26,13 +26,13 @@ Design [DESIGN.md](DESIGN.md) mein hai, kaam ki tarteeb [PHASES.md](PHASES.md) m
 - **R13** Lesson mein: concept, sochne ka sawal, misaal, diagram ya chart, yaad rakhne ki trick, notes, interview sawal, aur 3 se 5 quiz sawal.
 - **R14** PDF lesson par page number, video lesson par waqt. Topic wale lesson par saaf likha ho ke yeh AI ki maloomat se bana hai.
 - **R15** Bana hua lesson save rehta hai. Dobara kholne par AI call nahi hoti.
-- **R16** Regenerate naya version banata hai, purana mehfooz rehta hai.
+- **R16** Regenerate naya version banata hai, purana mehfooz rehta hai. Ek lesson 3 dafa dobara likhwaya ja sakta hai.
 - **R17** Photo sirf tab jab free license wali munasib photo mile, credit ke saath. Warna photo nahi.
 - **R18** User lesson ko helpful keh sakta hai ya ghalti report kar sakta hai.
 
 ### Seekhna aur yaad rakhna
 - **R19** Assistant: line select karke poochna, misaal, dobara samjhana, quiz, apna sawal. Jawab lesson ke source se ho. Na mile to saaf bataye.
-- **R20** Explain it to me: student apne lafzon mein likhe, AI bataye kya sahi hai aur kya reh gaya.
+- **R20** Explain it to me: student apne lafzon mein likhe, AI bataye kya sahi hai aur kya reh gaya, score ke saath.
 - **R21** Ghalat quiz sawal 1, 3 aur 7 din baad wapas aayen.
 - **R22** Progress: lessons, scores, kamzor topics, streak.
 - **R23** Exam plan: date do, roz ka plan mile.
@@ -57,4 +57,4 @@ OTP, password reset, payment, book share, scanned PDF, YouTube playlist, admin p
 - Database MongoDB hai. Pehle plan mein PostgreSQL tha.
 - Lesson ek hi dafa English aur Roman Urdu dono mein banega. Zubaan badalne par naya AI kharcha nahi hoga, lekin pehli dafa banane ka kharcha zyada hoga.
 - Home aur login page par photos nahi hongi.
-- Demo ke sample AWS lessons sirf tests ke liye rahenge.
+- Demo ke sample AWS lessons sirf tests aur home page ki misaal ke liye hain.
