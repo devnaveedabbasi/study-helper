@@ -7,5 +7,6 @@ import { login } from "@/server/services/account";
 export const POST = publicRoute({ body: loginInput }, async ({ body, request }) => {
   await hit("login", `ip:${clientIp(request)}`);
   await hit("login", `email:${body.email}`);
-  return startSession(await login(body));
+  const user = await login(body);
+  return user && startSession(user);
 });

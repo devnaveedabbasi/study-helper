@@ -45,3 +45,5 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /tests
+# The empty example has no keys, so others can copy it
+!.env.example

@@ -15,14 +15,16 @@ const timezone = z.string().max(60).refine((zone) => {
   }
 }, "Unknown time zone.");
 
-export const signupInput = z.object({
-  name: z.string().trim().min(1, "Write your name.").max(60),
-  email,
-  // bcrypt reads only the first 72 bytes.
-  password: z.string().min(8, "Use at least 8 characters.").refine((p) => new TextEncoder().encode(p).length <= 72, "Use a shorter password."),
-  timezone,
-});
+// bcrypt reads only the first 72 bytes.
+const newPassword = z.string().min(8, "Use at least 8 characters.").refine((p) => new TextEncoder().encode(p).length <= 72, "Use a shorter password.");
+const code = z.string().trim().regex(/^\d{6}$/, "Write the 6 digits from the email.");
+
+export const signupInput = z.object({ name: z.string().trim().min(1, "Write your name.").max(60), email, password: newPassword, timezone });
 export const loginInput = z.object({ email, password: z.string().min(1).max(200), timezone });
+export const codeInput = z.object({ email, purpose: z.enum(["verify", "reset"]) });
+export const verifyInput = loginInput.extend({ code });
+export const resetInput = z.object({ email, code, password: newPassword });
+export type CodePurpose = z.infer<typeof codeInput>["purpose"];
 
 export const profileInput = z.object({
   occupation: z.enum(["student", "developer", "teacher", "shopkeeper"]).nullable(),

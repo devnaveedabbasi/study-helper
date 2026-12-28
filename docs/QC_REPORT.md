@@ -17,14 +17,16 @@ Har phase ke baad yahan asli nateeje likhe jayenge. Jo test nahi hua woh "Not te
 | Check | Nateeja |
 |---|---|
 | Lint, type check, build | Pass, 0 errors |
-| Unit aur database tests | 50 mein se 50 pass. Database tests asli MongoDB par, alag test database mein |
-| Browser tests | 17 mein se 17 pass: 8 flows desktop aur mobile par, bari PDF sirf desktop par. AI nakli, MongoDB aur Cloudinary asli |
+| Unit aur database tests | 57 mein se 57 pass. Database tests asli MongoDB par, alag test database mein |
+| Browser tests | 21 mein se 21 pass: 10 flows desktop aur mobile par, bari PDF sirf desktop par. AI nakli, MongoDB aur Cloudinary asli |
 | Asli Gemini, pehle | 4 mein se 4 pass: PDF, topic, YouTube, aur topic mein chupa hua hukm |
 | Asli Gemini, naye lesson format ke baad | Topic aur chupa hua hukm pass. PDF aur YouTube Gemini ki free limit (429) aur busy (503) se fail. Alag check: 5.8 ghante ki video ke teesre ghante ka outline aur us ke do lesson tez model se bane |
 | Bari PDF | 48 MB, 400 page: upload, outline aur delete pass (AI nakli) |
 | Malkiyat | User B, user A ki book na dekh saka, na badal saka, na delete kar saka |
 | Rate limit | 12 requests ek saath bheji, sirf 5 guzri |
 | Ek lesson par 3 request ek saath | Ek hi AI call hui |
+| Email code | Ghalat, purana aur 5 koshish ke baad wala code rad. Ek code do dafa ek saath bheja, ek hi chala. Reset ke baad purane login band |
+| Asli Resend | Us ke test address par email bheji gayi |
 | Login | Logout ke baad purani cookie nahi chalti. Doosri website se request 403 |
 | Keys | Browser ki files mein koi secret value nahi mili |
 | Packages | `npm audit`: 0 maloom masle |
@@ -48,7 +50,7 @@ Hisaab: tez model se ek lesson taqreeban $0.006, behtar model se $0.02 se $0.05.
 | 0 | Gemini key Free Tier par hai: behtar model 20 request har din, tez model 15 request aur 250,000 tokens har minute. Is limit par taqreeban 1.5 ghante se lambi video ka course nahi banta | High, billing on karne se hal |
 | 1 | Behtar model `gemini-helium` test mein aksar busy ya 75 second se slow tha. Tab tez model lesson likhta hai | Medium |
 | 2 | Tez model ke lesson patle hain aur kabhi lafz ya bayan ghalat hota hai, jaise 784 ko "Satais sau chaurasi" likha. Ab numbers digits mein mangwate hain. Lesson ko aankh band kar ke sach na maano | Medium |
-| 3 | Password reset nahi hai | Medium, doosron ko dene se pehle High |
+| 3 | Resend ka apna domain set nahi. Tab tak code sirf Resend account wali email par jata hai | High, doosron ko dene se pehle |
 | 4 | Home page wali misaal ka content AWS ki site se check nahi hua | Low |
 
 ## Not tested

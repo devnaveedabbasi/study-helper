@@ -17,11 +17,22 @@ const userSchema = new Schema({
   name: { type: String, required: true },
   email: { type: String, required: true, unique: true },
   passwordHash: { type: String, required: true, select: false },
+  /** false until the emailed code is entered. Accounts made before December 28, 2026 do not have it and count as verified. */
+  emailVerified: Boolean,
   tokenVersion: { type: Number, required: true, default: 0 },
   timezone: { type: String, required: true },
   profile: { type: Mixed, required: true },
   onboardedAt: Date,
 }, created);
+
+const emailCodeSchema = new Schema({
+  userId: ref("User"),
+  purpose: { type: String, enum: ["verify", "reset"], required: true },
+  codeHash: { type: String, required: true },
+  tries: { type: Number, required: true, default: 0 },
+  expiresAt: { type: Date, required: true, expires: 0 },
+}, plain);
+emailCodeSchema.index({ userId: 1, purpose: 1 }, { unique: true });
 
 const bookSchema = new Schema({
   userId: ref("User"),
@@ -115,6 +126,7 @@ export const Lessons = define("Lesson", "lessons", lessonSchema);
 export const LessonVersions = define("LessonVersion", "lessonVersions", versionSchema);
 export const QuizAttempts = define("QuizAttempt", "quizAttempts", attemptSchema);
 export const Reviews = define("Review", "reviews", reviewSchema);
+export const EmailCodes = define("EmailCode", "emailCodes", emailCodeSchema);
 export const Messages = define("Message", "messages", messageSchema);
 export const Exams = define("Exam", "exams", examSchema);
 export const ActivityDays = define("ActivityDay", "activityDays", daySchema);

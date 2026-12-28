@@ -1,6 +1,6 @@
 import { forgetData } from "@/stores/data";
 import { PDF_PART_BYTES } from "@/shared/constants";
-import type { CreateBookInput, LessonPatch, MessageInput, OutlineItemInput, Profile } from "@/shared/inputs";
+import type { CodePurpose, CreateBookInput, LessonPatch, MessageInput, OutlineItemInput, Profile } from "@/shared/inputs";
 import type { ExplainFeedback } from "@/shared/lesson-schema";
 import type { Book, ChatMessage, ExamPlan, LessonView, Progress, ReviewDeck } from "@/shared/types";
 
@@ -50,9 +50,14 @@ const nullIfMissing = (error: unknown) => {
 const timezone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 const lessonApi = (bookId: string, number: number) => `/books/${bookId}/lessons/${number}`;
 
-type Entered = { onboarded: boolean };
-export const signup = (input: { name: string; email: string; password: string }) => call<Entered>("POST", "/auth/signup", { ...input, timezone: timezone() });
-export const login = (input: { email: string; password: string }) => call<Entered>("POST", "/auth/login", { ...input, timezone: timezone() });
+export type Entered = { onboarded: boolean };
+export type Account = { email: string; password: string };
+export const signup = (input: Account & { name: string }) => call("POST", "/auth/signup", { ...input, timezone: timezone() });
+/** null means the email must be confirmed first. */
+export const login = (input: Account) => call<Entered | null>("POST", "/auth/login", { ...input, timezone: timezone() });
+export const sendCode = (email: string, purpose: CodePurpose) => call("POST", "/auth/code", { email, purpose });
+export const verifyEmail = (input: Account & { code: string }) => call<Entered>("POST", "/auth/verify", { ...input, timezone: timezone() });
+export const resetPassword = (input: Account & { code: string }) => call<Entered>("POST", "/auth/reset", input);
 export const logout = () => call("POST", "/auth/logout");
 export const saveProfile = (profile: Profile | null) => call("PATCH", "/me", { profile });
 

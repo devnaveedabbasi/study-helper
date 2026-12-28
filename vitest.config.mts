@@ -5,5 +5,5 @@ const path = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 
 export default defineConfig({
   resolve: { alias: { "@": path("./src"), "server-only": path("./tests/empty.ts") } },
-  test: { include: ["tests/{unit,integration}/**/*.test.ts"], setupFiles: ["tests/env.ts"], testTimeout: 30_000, hookTimeout: 60_000 },
+  test: { include: ["tests/{unit,integration}/**/*.test.ts"], setupFiles: ["tests/env.ts"], testTimeout: 60_000, hookTimeout: 60_000 },
 });

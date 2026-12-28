@@ -9,6 +9,8 @@ export const MAX_PDF_BYTES = MAX_PDF_MB * MB;
 export const PDF_PART_BYTES = 9 * MB;
 export const MAX_EXAM_DAYS = 90;
 export const MAX_LESSONS = 60;
+/** How long an emailed code works. */
+export const CODE_MINUTES = 10;
 /** The first version and 3 rewrites. */
 export const MAX_VERSIONS = 4;
 /** Longer videos are used up to here. */

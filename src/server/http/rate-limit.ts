@@ -9,8 +9,11 @@ const DAY = 24 * 60 * MINUTE;
 
 /** All limits live here. */
 const LIMITS = {
+  /** Also counts code requests and code tries. */
   login: { max: 10, window: 15 * MINUTE },
   signup: { max: 5, window: 60 * MINUTE },
+  /** Emails with a code, for one address. */
+  emails: { max: 5, window: 60 * MINUTE },
   api: { max: 120, window: MINUTE },
   uploads: { max: 10, window: DAY },
   books: { max: 5, window: DAY },

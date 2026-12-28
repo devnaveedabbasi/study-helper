@@ -73,11 +73,12 @@ Zustand mein sirf woh cheez hai jo kai components use karte hain. Ek hi componen
 
 ## 5. Database
 
-Database ka naam `study_helper`. 12 collections.
+Database ka naam `study_helper`. 13 collections.
 
 | Collection | Kya rakhti hai | Kis se judi hai |
 |---|---|---|
 | `users` | Account aur 4 sawalon ke jawab | - |
+| `emailCodes` | Email ke code ka hash, khud delete hota hai | `userId` → users |
 | `books` | Title, source, hidayat, status | `userId` → users |
 | `pages` | PDF ke har page ka text | `bookId` → books |
 | `lessons` | Outline ki line, aur lesson ka status | `userId` → users, `bookId` → books, `activeVersionId` → lessonVersions |
@@ -100,6 +101,7 @@ Database ka naam `study_helper`. 12 collections.
 | Collection | Index |
 |---|---|
 | `users` | `email` unique |
+| `emailCodes` | `userId, purpose` unique, `expiresAt` TTL |
 | `books` | `userId, createdAt` |
 | `pages` | `bookId, number` unique |
 | `lessons` | `bookId, position` |
@@ -123,6 +125,7 @@ Har jawab ek hi shakal mein: `{ "data": … }` ya `{ "error": { "code", "message
 | Method | Route | Kaam |
 |---|---|---|
 | POST | `/api/auth/signup`, `/login`, `/logout` | Account |
+| POST | `/api/auth/code`, `/verify`, `/reset` | Code bhejna, email confirm, naya password |
 | PATCH | `/api/me` | Profile |
 | POST | `/api/uploads` | PDF ke liye signed upload |
 | GET, POST | `/api/books` | Meri books, nayi book aur us ki outline |
@@ -162,6 +165,8 @@ Quiz ka score hamesha server ginta hai, browser ka bheja hua score nahi maana ja
 
 ## 8. Security
 - **Password:** bcrypt cost 12. Lambai 8 characters se 72 bytes, kyunke bcrypt 72 bytes ke baad nahi parhta.
+- **Email code:** 6 digit, 10 minute, 5 koshish, ek hi dafa chalta hai. Database mein sirf HMAC hash. Email confirm karte waqt password bhi check hota hai, taake koi doosra aap ki email par account na bana le.
+- **Password reset:** har purana login khatam. "Send code" ka jawab hamesha ek jaisa, account ho ya na ho.
 - **JWT:** httpOnly, Secure (live site par), SameSite=Lax cookie. `localStorage` mein kabhi nahi. `tokenVersion` se purane login band ho sakte hain.
 - **Malkiyat:** har query mein `userId` shamil. Doosre ka data maango to "not found".
 - **Login error:** hamesha "Email or password is wrong", taake pata na chale email maujood hai.
@@ -176,8 +181,9 @@ Ginti MongoDB mein hoti hai, is liye server restart ya zyada servers par bhi sah
 
 | Kaam | Limit |
 |---|---|
-| Login | 10 har 15 minute, IP aur email par |
+| Login, code bhejna aur code check | 10 har 15 minute, IP aur email par |
 | Signup | 5 har ghanta, IP par |
+| Email code bhejna | 5 har ghanta, ek email par |
 | Aam API | 120 har minute, user par |
 | PDF upload | 10 har din |
 | Nayi book | 5 har din |

@@ -8,6 +8,7 @@ Design [DESIGN.md](DESIGN.md) mein hai, kaam ki tarteeb [PHASES.md](PHASES.md) m
 
 ### Account
 - **R1** User naam, email aur password se khud account banata hai.
+- **R1b** Naya account tab khulta hai jab email par aaya 6 digit ka code likha jaye. Password bhool jaye to code se naya password banta hai.
 - **R2** Login, logout, aur 7 din tak login rehna.
 - **R3** Signup ke baad 4 sawal: kaam, interest, level, zubaan. Skip ho sakte hain aur profile se badal sakte hain.
 - **R4** Har user ko sirf apna data nazar aata hai.
@@ -49,9 +50,7 @@ Design [DESIGN.md](DESIGN.md) mein hai, kaam ki tarteeb [PHASES.md](PHASES.md) m
 | Q7 | Aasaan zubaan | App ka text simple English, lesson English aur Roman Urdu |
 
 ## Abhi nahi
-OTP, password reset, payment, book share, scanned PDF, YouTube playlist, admin panel.
-
-**Password reset ke baghair** bhoola hua password app se wapas nahi mil sakta. Doosre logon ko app dene se pehle yeh banana zaroori hai.
+Payment, book share, scanned PDF, YouTube playlist, admin panel.
 
 ## Tay shuda faisle
 - Database MongoDB hai. Pehle plan mein PostgreSQL tha.
